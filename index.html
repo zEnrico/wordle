@@ -4,75 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wordle</title>
-  <style>
-    body {
-      padding: 50px 16px;
-      background: #eaf2fc;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: #14284b;
-    }
-
-    .card {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 30px;
-      background: #fff;
-      border-radius: 14px;
-    }
-
-    label {
-      display: block;
-      margin: 14px 0 6px;
-      color: #4f6585;
-    }
-
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px;
-      border: 1px solid #c9d8ef;
-      border-radius: 8px;
-      font: inherit;
-    }
-
-    button {
-      margin-top: 18px;
-      padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      background: #1e63d6;
-      color: #fff;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .result {
-      margin-top: 20px;
-      padding: 14px;
-      border-radius: 8px;
-      background: #e8f0fd;
-      min-height: 22px;
-    }
-
-    .row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .tile {
-      width: 44px;
-      height: 44px;
-      line-height: 44px;
-      border-radius: 6px;
-      text-align: center;
-      font-weight: bold;
-      color: #fff;
-      background: #787c7e;
-
-    .right { background: #6aaa64; } 
-    .close { background: #c9b458; } /* binabasa kaya ni sir to? */
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="card">
@@ -89,51 +21,6 @@
     <div class="result" id="result"></div>
   </div>
 
-  <script>
-    const WORDS = ["apple", "brain", "chair", "dance", "eagle", "flame", "grape", "house"];
-    const secret = WORDS[Math.floor(Math.random() * WORDS.length)];
-    let tries = 0;
-    let over = false;
-
-    function play() {
-      const input = document.getElementById("guess");
-      const result = document.getElementById("result");
-      const guess = input.value.trim().toLowerCase();
-      if (over) return;
-
-      if (!/^[a-z]{5}$/.test(guess)) {
-        result.textContent = "Please type a 5-letter word.";
-        return;
-      }
-
-      tries++;
-      const row = document.createElement("div");
-      row.className = "row";
-      for (let i = 0; i < 5; i++) {
-        const tile = document.createElement("div");
-        tile.className = "tile";
-        if (guess[i] === secret[i]) tile.classList.add("right");
-        else if (secret.includes(guess[i])) tile.classList.add("close");
-        tile.textContent = guess[i].toUpperCase();
-        row.appendChild(tile);
-      }
-      document.getElementById("board").appendChild(row);
-      input.value = "";
-
-      if (guess === secret) {
-        result.textContent = `You got it in ${tries} ${tries === 1 ? "try" : "tries"}!`;
-        over = true;
-      } else if (tries === 6) {
-        result.textContent = `Out of tries! The word was "${secret}".`;
-        over = true;
-      } else {
-        result.textContent = `${6 - tries} tries left.`;
-      }
-    }
-
-    document.getElementById("guess").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") play();
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
